@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>14 de Febrero 💖</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9ed8, #ffd6f6, #ffc2e2);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+.container {
+    margin-top: 80px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+h1 {
+    font-size: 2.2rem;
+    color: #5e0069;
+}
+img {
+    width: 220px;
+    margin: 20px 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.button-container {
+    position: relative;
+    height: 100px;
+    margin: 20px auto;
+}
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    margin: 20px;
+    cursor: pointer;
+    border-radius: 30px;
+    border: none;
+    transition: transform 0.3s;
+}
+#yesBtn {
+    background-color: #ff2e93;
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+#noBtn {
+    background-color: #333;
+    color: white;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+#message {
+    font-size: 18px;
+    color: #5e0069;
+    margin-top: 20px;
+    font-weight: bold;
+    min-height: 30px;
+}
+#invitation {
+    display: none;
+    animation: fadeIn 1.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+<body>
+<div class="container" id="question">
+    <h1>¿Grecia babosa quieres ser mi cita este 14 de febrero? 💘</h1>
+    <img src="https://i.pinimg.com/736x/86/1c/79/861c79bd67550d744c3d677724695840.jpg">
+    <br>
+    <button id="yesBtn">Sí 💖</button>
+    <div class="button-container">
+        <button id="noBtn">No 😒</button>
+    </div>
+    <p id="message"></p>
+</div>
+<div class="container" id="invitation">
+    <h1>💌 ¡Jodía babosa pensé que no querías, pero aceptaste!</h1>
+    <img src="https://tse1.mm.bing.net/th/id/OIP.-eLBCl4MkCxwiCL9HnRjiAAAAA?rs=1&pid=ImgDetMain&o=7&rm=3">
+    <h2>
+        Te invito este 14 de febrero a las 9:00 PM 💘<br>
+        Vístete fresca que es sorpresa 😌✨
+    </h2>
+</div>
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let message = document.getElementById("message");
+let size = 1;
+let frases = [
+    "Yo ya sabía que ibas a decir que no 😘",
+    "¿Segura que no quieres ser mi San Valentín? 🥺",
+    "Mira que esto lo hice solo para ti 😭💖",
+    "Kuromi está llorando ahora mismo 😭🎀",
+    "No puedes escapar de tu destino 😈💘",
+    "Acepta… sabes que quieres 😌✨"
+];
+let contador = 0;
+
+noBtn.addEventListener("click", function() {
+    // Mostrar mensaje
+    message.innerText = frases[contador % frases.length];
+    contador++;
+    
+    // Agrandar botón Sí
+    size += 0.3;
+    yesBtn.style.transform = "scale(" + size + ")";
+    
+    // Mover botón No aleatoriamente
+    let maxX = window.innerWidth - 150;
+    let maxY = window.innerHeight - 100;
+    let newX = Math.random() * maxX;
+    let newY = Math.random() * maxY;
+    
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+    noBtn.style.transform = "none";
+});
+
+yesBtn.addEventListener("click", function() {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("invitation").style.display = "block";
+});
+</script>
+</body>
+</html>
